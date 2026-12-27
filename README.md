@@ -4,15 +4,15 @@
 
 ![应用图标](assets/icon.png)
 
-![桌面便签](docs/screenshot-sticky.png)
+![桌面便签](docs/sticky-blank.png)
 
 | 外观面板 | 手账样式 | 方格纸 |
 | :---: | :---: | :---: |
-| ![外观面板](docs/screenshot-appearance.png) | ![手账样式](docs/screenshot-journal.png) | ![方格纸](docs/screenshot-grid.png) |
+| ![外观面板](docs/appearance-blank.png) | ![手账样式](docs/journal-blank.png) | ![方格纸](docs/grid-blank.png) |
 
 | 牛皮纸 | 便利贴 | 深色模式 |
 | :---: | :---: | :---: |
-| ![牛皮纸](docs/screenshot-kraft.png) | ![便利贴](docs/screenshot-sticky-note.png) | ![深色模式](docs/screenshot-dark.png) |
+| ![牛皮纸](docs/kraft-blank.png) | ![便利贴](docs/sticky-note-blank.png) | ![深色模式](docs/dark-blank.png) |
 
 ## 它是什么
 
