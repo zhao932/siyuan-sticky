@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:;" />
+  <title>思源便签</title>
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/blocks.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="titlebar drag">
+      <div class="brand">
+        <img class="brand-logo" src="../../../assets/logo.svg" alt="" draggable="false" />
+        <div class="brand-text">
+          <span class="brand-name">思源便签</span>
+          <span class="brand-sub">SIYUAN STICKY</span>
+        </div>
+      </div>
+      <div class="titlebar-center">
+        <button class="conn-pill no-drag" id="connPill" title="点击重新连接">
+          <span class="conn-dot"></span>
+          <span class="conn-label" id="connLabel">正在连接</span>
+        </button>
+      </div>
+      <div class="titlebar-actions no-drag">
+        <button class="icon-btn" id="btnWeek" title="本周概览" aria-label="本周概览"></button>
+        <button class="icon-btn" id="btnMainPin" title="窗口置顶" aria-label="窗口置顶"></button>
+        <button class="icon-btn" id="btnTheme" title="切换主题" aria-label="切换主题"></button>
+        <button class="icon-btn" id="btnSettings" title="设置" aria-label="设置"></button>
+        <span class="win-sep"></span>
+        <button class="win-btn" id="btnMin" title="最小化" aria-label="最小化"></button>
+        <button class="win-btn" id="btnMax" title="最大化" aria-label="最大化"></button>
+        <button class="win-btn close" id="btnClose" title="隐藏到托盘" aria-label="关闭"></button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <div class="sidebar-title">
+            <span>便签</span>
+            <span class="count-badge" id="noteCount">0</span>
+          </div>
+          <button class="new-btn" id="btnNewNote" title="新建便签 (Ctrl+N)">
+            <span class="new-plus">+</span>
+            <span>新建</span>
+          </button>
+        </div>
+
+        <div class="sidebar-actions">
+          <button class="add-doc-btn" id="btnAddDoc">
+            <span class="add-doc-icon">↗</span>
+            <span>从思源添加一篇文档</span>
+          </button>
+          <button class="icon-btn search-btn" id="btnQuickSearch" title="搜索思源文档 (Ctrl+K)"></button>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon" id="searchWrapIcon"></span>
+          <input id="searchInput" class="search-input" placeholder="筛选便签…" autocomplete="off" spellcheck="false" />
+          <span class="search-kbd" id="searchKbd">Ctrl K</span>
+        </div>
+
+        <div class="sidebar-scroll" id="sidebarScroll">
+          <section class="today-card" id="todayCard">
+            <div class="today-top">
+              <span class="today-kicker" id="todayKicker">今日工作</span>
+              <span class="today-state" id="todayState"></span>
+            </div>
+            <div class="today-main">
+              <div class="today-date" id="todayDate">—</div>
+              <div class="today-ring" id="todayRing"><span>0/0</span></div>
+            </div>
+            <div class="today-doc" id="todayDoc">正在读取今日记录…</div>
+            <div class="today-foot">
+              <span id="todayWeek"></span>
+              <span class="today-open">打开 <span class="arrow">→</span></span>
+            </div>
+          </section>
+
+          <section class="note-section" id="pinnedSection">
+            <div class="section-head">
+              <span>置顶</span>
+              <span class="section-count" id="pinnedCount"></span>
+            </div>
+            <div class="note-list" id="pinnedList"></div>
+          </section>
+
+          <section class="note-section" id="allSection">
+            <div class="section-head">
+              <span>全部便签</span>
+              <span class="section-count" id="allCount"></span>
+            </div>
+            <div class="note-list" id="allList"></div>
+            <div class="sidebar-empty" id="sidebarEmpty">
+              <div class="empty-mark">✳</div>
+              <p>还没有便签</p>
+              <span>从思源添加一篇文档，或新建一张便签。</span>
+            </div>
+          </section>
+        </div>
+
+        <footer class="sidebar-foot">
+          <div class="foot-status" id="footStatus">
+            <span class="foot-dot"></span>
+            <span id="footStatusText">正在连接思源…</span>
+          </div>
+          <button class="icon-btn" id="btnFootSettings" title="设置" aria-label="设置"></button>
+        </footer>
+      </aside>
+
+      <main class="main">
+        <div class="offline-banner hidden" id="offlineBanner">
+          <span class="banner-icon" id="offlineIcon"></span>
+          <span class="banner-text" id="offlineText"></span>
+          <button class="banner-action" id="offlineAction">重新连接</button>
+        </div>
+
+        <section class="week-view hidden" id="weekView">
+          <header class="week-head">
+            <div class="week-head-text">
+              <div class="week-title" id="weekTitle">本周概览</div>
+              <div class="week-sub" id="weekSub">正在读取本周的日工作记录…</div>
+            </div>
+            <button class="btn small" id="btnWeekRefresh">刷新</button>
+          </header>
+          <div class="week-scroll">
+            <div class="week-list" id="weekList"></div>
+          </div>
+        </section>
+
+        <header class="doc-head" id="docHead">
+          <div class="doc-crumb" id="docCrumb">
+            <span class="crumb-notebook">我的笔记本</span>
+            <span class="crumb-sep">/</span>
+            <span class="crumb-path">今日工作</span>
+          </div>
+          <div class="doc-title-row">
+            <h1 class="doc-title" id="docTitle" tabindex="0">今日工作</h1>
+            <div class="doc-actions">
+              <button class="pill-btn hidden" id="btnAttach">
+                <span class="pill-icon" id="attachIcon"></span>
+                <span id="attachLabel">加入便签</span>
+              </button>
+              <button class="pill-btn hidden" id="btnWeekBack">
+                <span class="pill-icon" id="weekBackIcon"></span>
+                <span id="weekBackLabel">返回本周</span>
+              </button>
+              <button class="pill-btn" id="btnSticky">
+                <span class="pill-icon" id="stickyIcon"></span>
+                <span id="stickyLabel">贴到桌面</span>
+              </button>
+              <button class="icon-btn" id="btnDocPin" title="将便签置顶" aria-label="置顶"></button>
+              <button class="icon-btn" id="btnDocColor" title="便签颜色" aria-label="颜色"></button>
+              <button class="icon-btn" id="btnOpenSiYuan" title="在思源中打开" aria-label="在思源中打开"></button>
+              <button class="icon-btn" id="btnDocMore" title="更多" aria-label="更多"></button>
+            </div>
+          </div>
+          <div class="doc-meta" id="docMeta"></div>
+        </header>
+
+        <div class="doc-scroll" id="docScroll">
+          <div class="doc-paper" id="docPaper">
+            <div class="blocks" id="docBlocks"></div>
+            <div class="doc-empty hidden" id="docEmpty"></div>
+          </div>
+          <div class="doc-bottom-space"></div>
+        </div>
+
+        <footer class="doc-foot" id="docFoot">
+          <div class="add-group">
+            <button class="add-btn" id="btnAddTask"><span>+</span> 待办</button>
+            <button class="add-btn" id="btnAddText"><span>+</span> 文本</button>
+            <button class="add-btn" id="btnAddHeading"><span>+</span> 标题</button>
+            <button class="add-btn" id="btnHighlight" title="给选中的文字加荧光笔标记">荧光笔</button>
+          </div>
+          <div class="doc-status" id="docStatus"></div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toasts" class="toasts"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

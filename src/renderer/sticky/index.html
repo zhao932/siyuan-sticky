@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:;" />
+  <title>便签</title>
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/blocks.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="sticky-shell" id="stickyShell">
+    <div class="sticky-card" id="stickyCard" data-color="butter">
+      <div class="sticky-top drag">
+        <div class="sticky-heading">
+          <div class="sticky-kicker" id="stickyKicker">便签</div>
+          <div class="sticky-date" id="stickyDate"></div>
+        </div>
+        <div class="sticky-actions no-drag">
+          <button class="sticky-icon" id="btnStickyMain" title="在主窗口中打开" aria-label="在主窗口中打开"></button>
+          <button class="sticky-icon" id="btnStickyPin" title="置顶" aria-label="置顶"></button>
+          <button class="sticky-icon" id="btnStickyColor" aria-label="外观"></button>
+          <button class="sticky-icon" id="btnStickyMore" title="更多" aria-label="更多"></button>
+          <button class="sticky-icon sticky-close" id="btnStickyClose" title="收回桌面" aria-label="收回桌面"></button>
+        </div>
+      </div>
+
+      <div class="sticky-title-wrap">
+        <div class="sticky-sticker no-drag" id="stickySticker" aria-hidden="true">
+          <span class="sticker-month" id="stickerMonth"></span>
+          <strong class="sticker-day" id="stickerDay"></strong>
+          <span class="sticker-week" id="stickerWeek"></span>
+        </div>
+        <div class="sticky-title-block">
+          <h1 class="sticky-title" id="stickyTitle">今日工作</h1>
+          <div class="sticky-badge hidden" id="stickyBadge"></div>
+        </div>
+      </div>
+
+      <div class="sticky-progress hidden" id="stickyProgress">
+        <div class="sticky-progress-text"><span id="stickyProgressLabel"></span><span id="stickyProgressPct"></span></div>
+        <div class="sticky-progress-track"><i id="stickyProgressBar"></i></div>
+      </div>
+
+      <div class="sticky-banner hidden" id="stickyBanner">
+        <span id="stickyBannerIcon"></span>
+        <span id="stickyBannerText"></span>
+        <button id="stickyBannerAction">打开主窗口</button>
+      </div>
+
+      <div class="sticky-body" id="stickyBody">
+        <div class="blocks compact" id="stickyBlocks"></div>
+        <div class="sticky-empty hidden" id="stickyEmpty"></div>
+      </div>
+
+      <div class="sticky-foot">
+        <button class="sticky-add" id="btnStickyAddTask" title="添加待办"><span>+</span> 待办</button>
+        <button class="sticky-highlight" id="btnStickyHighlight" title="给选中的文字加荧光笔标记">荧光笔</button>
+        <span class="sticky-status" id="stickyStatus">加载中…</span>
+        <button class="sticky-icon tiny" id="btnStickyRefresh" title="刷新" aria-label="刷新"></button>
+      </div>
+
+      <div class="resize-handle resize-e" data-resize="e"></div>
+      <div class="resize-handle resize-s" data-resize="s"></div>
+      <div class="resize-handle resize-se" data-resize="se"><span></span></div>
+    </div>
+  </div>
+  <div id="stickyModalRoot"></div>
+  <div id="toasts" class="toasts"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

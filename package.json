@@ -1,0 +1,16 @@
+{
+  "name": "siyuan-sticky",
+  "productName": "思源便签",
+  "version": "1.8.0",
+  "description": "把思源笔记贴到桌面的便签程序",
+  "main": "src/main/main.js",
+  "author": "SiYuan Sticky",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack": "node tools/pack-asar.js . resources/app.asar"
+  },
+  "devDependencies": {
+    "electron": "^45.1.0"
+  }
+}
