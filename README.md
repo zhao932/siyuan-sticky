@@ -2,17 +2,17 @@
 
 把思源笔记里的文档贴到 Windows 桌面上的一张完整便签程序。它不是新的笔记软件，数据始终保存在思源里；便签只是思源文档的另一个视图，勾选、改字、加段落都会写回原文档。
 
-![应用图标](assets/icon.png)
+<img src="assets/icon.png" width="88" alt="应用图标">
 
-![桌面便签](docs/sticky-blank.png)
+<img src="docs/sticky-blank.png" width="300" alt="桌面便签">
 
 | 外观面板 | 手账样式 | 方格纸 |
 | :---: | :---: | :---: |
-| ![外观面板](docs/appearance-blank.png) | ![手账样式](docs/journal-blank.png) | ![方格纸](docs/grid-blank.png) |
+| <img src="docs/appearance-blank.png" width="180" alt="外观面板"> | <img src="docs/journal-blank.png" width="180" alt="手账样式"> | <img src="docs/grid-blank.png" width="180" alt="方格纸"> |
 
 | 牛皮纸 | 便利贴 | 深色模式 |
 | :---: | :---: | :---: |
-| ![牛皮纸](docs/kraft-blank.png) | ![便利贴](docs/sticky-note-blank.png) | ![深色模式](docs/dark-blank.png) |
+| <img src="docs/kraft-blank.png" width="180" alt="牛皮纸"> | <img src="docs/sticky-note-blank.png" width="180" alt="便利贴"> | <img src="docs/dark-blank.png" width="180" alt="深色模式"> |
 
 ## 它是什么
 
